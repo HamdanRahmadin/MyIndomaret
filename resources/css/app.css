@@ -1,0 +1,352 @@
+/* Google Fonts & Import */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #004b87;     /* Indomaret Blue */
+    --primary-hover: #003663;
+    --secondary-color: #e51a2d;   /* Indomaret Red */
+    --secondary-hover: #c41223;
+    --accent-color: #ffc72c;      /* Indomaret Yellow */
+    --dark-sidebar: #0f172a;      /* Deep dark slate */
+    --body-bg: #f8fafc;
+    --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 5px -1px rgba(0, 0, 0, 0.03);
+    --card-radius: 16px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--body-bg);
+    color: #334155;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    background-color: var(--dark-sidebar);
+    width: 260px;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-brand {
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-brand h5 {
+    color: #fff;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.sidebar-menu {
+    padding: 20px 14px;
+    list-style: none;
+    margin: 0;
+}
+
+.menu-label {
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-left: 10px;
+    margin-bottom: 8px;
+    margin-top: 16px;
+}
+
+.menu-item a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.menu-item a:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #fff;
+}
+
+.menu-item.active a {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 75, 135, 0.3);
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content Area */
+.main-wrapper {
+    margin-left: 260px;
+    min-height: 100vh;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    height: 70px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.content-body {
+    padding: 30px;
+}
+
+/* Premium Card Design */
+.card {
+    border: none;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #fff;
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 20px 24px;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* Glassmorphism details */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--card-radius);
+}
+
+/* Metric / Widget Cards */
+.metric-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card .metric-icon {
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    font-size: 4.5rem;
+    opacity: 0.06;
+    transform: rotate(15deg);
+    color: var(--primary-color);
+}
+
+/* Buttons and Inputs */
+.btn {
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(0, 75, 135, 0.25);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-secondary:hover, .btn-secondary:focus {
+    background-color: var(--secondary-hover);
+    border-color: var(--secondary-hover);
+    box-shadow: 0 4px 12px rgba(229, 26, 45, 0.25);
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.9rem;
+    background-color: #fff;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 75, 135, 0.15);
+}
+
+/* Badges */
+.badge {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+/* POS Interface Custom Layout styling */
+.pos-container {
+    height: calc(100vh - 110px);
+}
+
+.pos-cart-panel {
+    background-color: #fff;
+    border-left: 1px solid #e2e8f0;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.pos-catalog-panel {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.table-custom th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 12px 16px;
+}
+
+.table-custom td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.825rem;
+    border-radius: 8px;
+}
+
+.table-actions {
+    display: inline-flex;
+    gap: 6px;
+    justify-content: flex-end;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.btn-action {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+    transition: all 0.2s ease;
+}
+
+.btn-action i {
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.table-custom td:last-child {
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* Media Print for Receipt & Reports */
+@media print {
+    /* If a receipt is being printed, hide other elements and layout only the receipt modal */
+    body:has(.print-receipt-modal) * {
+        visibility: hidden;
+    }
+    body:has(.print-receipt-modal) .print-receipt-modal, 
+    body:has(.print-receipt-modal) .print-receipt-modal * {
+        visibility: visible;
+    }
+    body:has(.print-receipt-modal) .print-receipt-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 80mm; /* standard 80mm receipt width */
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 11px !important;
+        color: #000;
+        background: #fff;
+        padding: 5px;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    /* General rules for standard printing (e.g., Reports) */
+    .no-print, .no-print * {
+        display: none !important;
+    }
+    
+    /* Make main content full width on standard page prints */
+    body:not(:has(.print-receipt-modal)) .main-wrapper {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    body:not(:has(.print-receipt-modal)) .content-body {
+        padding: 0 !important;
+    }
+    body:not(:has(.print-receipt-modal)) .card {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+}
